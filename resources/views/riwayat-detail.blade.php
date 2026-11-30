@@ -171,6 +171,7 @@
                             <tr>
                                 <th scope="col" class="{{ $th }}">Jasa</th>
                                 <th scope="col" class="{{ $th }} w-32 text-right sm:w-48">Harga</th>
+                                <th scope="col" class="{{ $th }} hidden w-52 md:table-cell">Garansi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-neutral-200">
@@ -178,6 +179,7 @@
                                 <tr>
                                     <td class="px-4 py-3 text-neutral-800">{{ $item->name }}</td>
                                     <td class="whitespace-nowrap px-4 py-3 text-right text-neutral-800">{{ $rupiah($item->price) }}</td>
+                                    <td class="hidden px-4 py-3 text-neutral-500 md:table-cell">{{ $item->warrantyLabel() }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

@@ -41,6 +41,13 @@ class ServiceTypeForm
                                             ->minValue(0)
                                             ->maxValue(9999999999)
                                             ->prefix('Rp'),
+                                        // Garansi acuan (aturan 41): terisi otomatis di servis, bisa diubah atau dikosongkan per kasus.
+                                        TextInput::make('warranty_days')->label('Garansi Acuan')
+                                            ->integer()
+                                            ->minValue(1)
+                                            ->maxValue(3650)
+                                            ->suffix('hari')
+                                            ->placeholder('30'),
                                         // Baris 2: deskripsi selebar card
                                         Textarea::make('description')->label('Deskripsi')
                                             ->columnSpanFull()

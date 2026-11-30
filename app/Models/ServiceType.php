@@ -15,9 +15,9 @@ class ServiceType extends Model
     // nota lama aman karena nama dan harga sudah disalin ke service_items.
     use HasFactory, SoftDeletes;
 
-    protected $fillable = ['name', 'default_price', 'description', 'photo'];
+    protected $fillable = ['name', 'default_price', 'warranty_days', 'description', 'photo'];
 
-    protected $casts = ['default_price' => 'decimal:2'];
+    protected $casts = ['default_price' => 'decimal:2', 'warranty_days' => 'integer'];
 
     // Slug (D4) dibuat otomatis dari nama, unik termasuk jasa yang diarsip.
     // Nama berubah, slug ikut berubah; URL lama berbasis id tetap dialihkan ke slug.

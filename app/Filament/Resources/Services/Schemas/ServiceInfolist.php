@@ -69,12 +69,21 @@ class ServiceInfolist
                             ->table([
                                 EntryTableColumn::make('Jasa'),
                                 EntryTableColumn::make('Harga')->width('12rem')->alignment(Alignment::End),
+                                EntryTableColumn::make('Garansi')->width('14rem'),
                             ])
                             ->schema([
                                 TextEntry::make('name'),
                                 TextEntry::make('price')
                                     ->money('IDR', locale: 'id', decimalPlaces: 0)
                                     ->alignment(Alignment::End),
+                                TextEntry::make('garansi')
+                                    ->state(fn($record) => $record->warrantyLabel()
+                                        . ($record->warrantyUntil() && ! $record->warrantyActive() ? ' · habis' : ''))
+                                    ->color(fn($record) => match (true) {
+                                        $record->warrantyActive() => 'success',
+                                        $record->warrantyUntil() !== null => 'danger',
+                                        default => 'gray',
+                                    }),
                             ]),
                     ]),
 

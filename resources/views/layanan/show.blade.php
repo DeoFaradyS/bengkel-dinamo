@@ -29,6 +29,17 @@
         <p class="mt-1 text-sm text-neutral-500">Harga final menyesuaikan kondisi dinamo setelah diperiksa.</p>
       </div>
 
+      {{-- Garansi acuan (aturan 41): "hingga", karena masa garansi ditentukan per kasus. --}}
+      @if ($service->warranty_days)
+        <div class="flex items-start gap-3 rounded-[10px] border border-green-200 bg-green-50 p-4">
+          <svg class="mt-0.5 size-5 shrink-0 text-green-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>
+          <div>
+            <p class="font-semibold text-green-800">Garansi hingga {{ $service->warranty_days }} hari</p>
+            <p class="text-sm text-green-700">Masa garansi tergantung kondisi dan jenis perbaikan, ditentukan saat servis.</p>
+          </div>
+        </div>
+      @endif
+
       @if ($service->description)
         <p class="text-neutral-600 whitespace-pre-line">{{ $service->description }}</p>
       @endif

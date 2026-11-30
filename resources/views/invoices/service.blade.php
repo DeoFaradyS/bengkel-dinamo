@@ -137,7 +137,8 @@
         <thead>
             <tr>
                 <th>Jasa</th>
-                <th class="right" width="25%">Harga</th>
+                <th class="right" width="18%">Harga</th>
+                <th width="22%">Garansi</th>
             </tr>
         </thead>
         <tbody>
@@ -145,15 +146,17 @@
                 <tr>
                     <td>{{ $item->name }}</td>
                     <td class="right">Rp {{ number_format($item->price, 0, ',', '.') }}</td>
+                    <td>{{ $item->warrantyLabel() }}</td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="2" class="center muted">Tidak ada jasa</td>
+                    <td colspan="3" class="center muted">Tidak ada jasa</td>
                 </tr>
             @endforelse
             <tr class="total">
                 <td class="right">Total Jasa</td>
                 <td class="right">Rp {{ number_format($service->labor_total, 0, ',', '.') }}</td>
+                <td></td>
             </tr>
         </tbody>
     </table>
@@ -216,13 +219,14 @@
         </tr>
     </table>
 
-    {{-- Ketentuan garansi (aturan 38): hanya kalau ada suku cadang bergaransi. --}}
-    @if ($service->serviceParts->contains(fn ($p) => $p->warranty_days))
+    {{-- Ketentuan garansi (aturan 38, 41): hanya kalau ada jasa atau suku cadang bergaransi. --}}
+    @if ($service->serviceParts->contains(fn ($p) => $p->warranty_days) || $service->items->contains(fn ($i) => $i->warranty_days))
         <div class="terms">
             <strong>Ketentuan Garansi</strong>
             <ol>
-                <li>Garansi berlaku sejak servis selesai dan lunas, sesuai masa garansi tiap barang di atas.</li>
-                <li>Garansi hanya untuk suku cadang yang tertulis bergaransi. Jasa tidak bergaransi.</li>
+                <li>Garansi berlaku sejak servis selesai dan lunas, sesuai masa garansi tiap jasa dan barang di atas.</li>
+                <li>Garansi hanya untuk jasa dan suku cadang yang tertulis bergaransi.</li>
+                <li>Garansi jasa berupa perbaikan ulang tanpa biaya untuk kerusakan yang sama.</li>
                 <li>Garansi tidak berlaku jika barang rusak karena salah pemakaian, korsleting kelistrikan kendaraan, terkena air, benturan, atau terbakar, atau sudah dibongkar atau diperbaiki pihak lain.</li>
                 <li>Klaim garansi: bawa barang dan invoice ini (atau sebutkan kode booking) ke bengkel.</li>
                 <li>Klaim diputuskan setelah barang diperiksa. Garansi berupa perbaikan atau penggantian barang, bukan pengembalian uang.</li>

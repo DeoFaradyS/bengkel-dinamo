@@ -319,6 +319,7 @@ class ServiceForm
                             ->table([
                                 TableColumn::make('Jasa'),
                                 TableColumn::make('Harga')->width('11rem'),
+                                TableColumn::make('Garansi')->width('9rem'),
                             ])
                             ->schema([
                                 Select::make('service_type_id')
@@ -338,6 +339,7 @@ class ServiceForm
                                         $type = ServiceType::find($state);
                                         $set('name', $type?->name);
                                         $set('price', (int) ($type?->default_price ?? 0));
+                                        $set('warranty_days', $type?->warranty_days);
                                     }),
                                 Hidden::make('name'),
                                 TextInput::make('price')
@@ -351,6 +353,14 @@ class ServiceForm
                                     ->maxValue(99999999)
                                     ->prefix('Rp')
                                     ->live(onBlur: true),
+                                // Garansi jasa (aturan 41): dari garansi acuan, kosongkan kalau tanpa garansi.
+                                TextInput::make('warranty_days')
+                                    ->label('Garansi')
+                                    ->integer()
+                                    ->minValue(1)
+                                    ->maxValue(3650)
+                                    ->suffix('hari')
+                                    ->placeholder('-'),
                             ]),
                     ]),
 
