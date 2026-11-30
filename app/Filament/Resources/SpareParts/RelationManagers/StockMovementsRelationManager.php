@@ -32,7 +32,16 @@ class StockMovementsRelationManager extends RelationManager
                 TextColumn::make('stock_after')->label('Stok setelah')
                     ->formatStateUsing(fn($state) => \App\Support\Qty::format($state, $this->getOwnerRecord()->unit))
                     ->alignEnd(),
+                // Pemakaian servis: tampil kode booking dan nama pelanggan, bisa diklik ke servisnya.
+                // Riwayat lama bercatatan "Servis #id" ikut tampil dengan kode booking (aturan 43).
                 TextColumn::make('note')->label('Catatan')
+                    ->state(fn($record) => $record->service
+                        ? 'Servis kode ' . $record->service->booking_code . ' · ' . $record->service->customer_name
+                        : $record->note)
+                    ->url(fn($record) => $record->service
+                        ? \App\Filament\Resources\Services\ServiceResource::getUrl('view', ['record' => $record->service])
+                        : null)
+                    ->color(fn($record) => $record->service ? 'info' : null)
                     ->placeholder('-')
                     ->wrap(),
                 TextColumn::make('user.name')->label('Oleh')

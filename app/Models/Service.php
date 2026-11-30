@@ -187,7 +187,7 @@ class Service extends Model
                 $sparePart->addStock(
                     -$servicePart->quantity,
                     StockMovementType::Usage,
-                    "Servis #{$this->id}",
+                    "Dipakai di servis kode {$this->booking_code}",
                     $this->id,
                 );
             }

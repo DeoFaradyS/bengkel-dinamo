@@ -1,6 +1,6 @@
 # Peta Tes: SIM Bengkel Cak Budi Dinamo
 
-Satu baris per kelompok ID: kode, berkas, dan apa yang dicek. Sumber: nama `test(...)` dan `it(...)` di repo, per 10 Nov 2026 (668 lulus per 30 Nov). Kalau menambah tes, tambahkan barisnya di sini. ID baru melanjutkan nomor terakhir di modulnya dan ID lama tidak diganti (aturan di `PROJECT_RULES.md` bagian 10).
+Satu baris per kelompok ID: kode, berkas, dan apa yang dicek. Sumber: nama `test(...)` dan `it(...)` di repo, per 10 Nov 2026 (669 lulus per 30 Nov). Kalau menambah tes, tambahkan barisnya di sini. ID baru melanjutkan nomor terakhir di modulnya dan ID lama tidak diganti (aturan di `PROJECT_RULES.md` bagian 10).
 
 Jalankan: `php artisan test`, atau satu modul: `php artisan test --filter=Riwayat`.
 
@@ -133,6 +133,7 @@ Catatan umum:
 | GRN-001..008 | SpareParts/WarrantyTest | Garansi suku cadang: disalin ke servis dan tidak ikut master, tidak bisa diisi manual, berlaku sejak lunas sampai akhir hari lunas + masa garansi, belum lunas belum berjalan, tanpa garansi, invoice dan ketentuan, servis batal, validasi form | aturan 38 |
 | GRJ-001..005 | ServiceTypes/ServiceWarrantyTest | Garansi jasa: terisi dari acuan dan bisa dikosongkan, berlaku sejak lunas, master tidak mengubah servis lama, invoice dan ketentuan, modal Selesai, halaman layanan | aturan 41 |
 | KOD-001..003 | SpareParts/SparePartCodeTest | Kode suku cadang: kosong jadi SP-nomor berikutnya, manual dipakai dan dobel ditolak, kode arsip yang dibebaskan dipakai lagi | aturan 42 |
+| CTS-001 | SpareParts/StockNoteTest | Catatan riwayat stok pemakaian servis memakai kode booking dan nama pelanggan, bukan id | aturan 43 |
 
 ## Catatan rapikan
 
