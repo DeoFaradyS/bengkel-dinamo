@@ -44,7 +44,7 @@ class ServiceTypeForm
                                         // Garansi acuan (aturan 41): terisi otomatis di servis, bisa diubah atau dikosongkan per kasus.
                                         TextInput::make('warranty_days')->label('Garansi Acuan')
                                             ->integer()
-                                            ->minValue(1)
+                                            ->minValue(0)
                                             ->maxValue(3650)
                                             ->suffix('hari')
                                             ->placeholder('30'),

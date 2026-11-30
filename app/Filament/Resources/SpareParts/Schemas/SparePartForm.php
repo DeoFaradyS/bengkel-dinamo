@@ -34,8 +34,9 @@ class SparePartForm
                                 Section::make('Informasi Suku Cadang')
                                     ->columns(2)
                                     ->schema([
+                                        // Kode internal (SKU). Kosong = otomatis SP-nomor berikutnya (aturan 42).
                                         TextInput::make('code')->label('Kode')
-                                            ->required()
+                                            ->placeholder('Otomatis kalau dikosongkan')
                                             ->maxLength(255)
                                             ->unique(ignoreRecord: true)
                                             ->trim(),
@@ -82,7 +83,7 @@ class SparePartForm
                                         // Garansi (aturan 38): disalin ke servis saat suku cadang dipakai.
                                         TextInput::make('warranty_days')->label('Garansi')
                                             ->integer()
-                                            ->minValue(1)
+                                            ->minValue(0)
                                             ->maxValue(3650)
                                             ->suffix('hari')
                                             ->placeholder('30'),

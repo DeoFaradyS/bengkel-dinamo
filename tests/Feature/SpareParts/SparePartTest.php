@@ -63,13 +63,14 @@ it('TSP-002: field opsional dikosongkan tetap tersimpan', function () {
     expect(SparePart::where('code', 'SP-001')->exists())->toBeTrue();
 });
 
-it('TSP-003: code dikosongkan ditolak', function () {
+// Diubah 30 Nov 2026 (aturan 42): kode kosong tidak ditolak lagi, tetapi diisi otomatis.
+it('TSP-003: code dikosongkan diisi otomatis SP-001', function () {
     Livewire::test(CreateSparePart::class)
         ->fillForm(partData(['code' => null]))
         ->call('create')
-        ->assertHasFormErrors(['code' => 'required']);
+        ->assertHasNoFormErrors();
 
-    expect(SparePart::count())->toBe(0);
+    expect(SparePart::sole()->code)->toBe('SP-001');
 });
 
 it('TSP-004: code duplikat ditolak', function () {

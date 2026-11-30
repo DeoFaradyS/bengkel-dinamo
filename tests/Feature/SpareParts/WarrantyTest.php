@@ -92,11 +92,11 @@ it('GRN-007: servis dibatalkan, garansi tertulis tidak berlaku', function () {
     expect($baris->warrantyLabel())->toBe('-');
 });
 
-it('GRN-008: form suku cadang menyimpan garansi, angka di luar 1..3650 atau pecahan ditolak', function () {
+it('GRN-008: form suku cadang menyimpan garansi, 0 berarti tanpa garansi, angka di luar 0..3650 atau pecahan ditolak', function () {
     $this->actingAs(\App\Models\User::factory()->owner()->create());
     $isi = ['code' => 'BR-01', 'name' => 'Bearing', 'price' => 50000, 'unit' => 'pcs', 'stock' => 5, 'min_stock' => 1];
 
-    foreach ([0, 3651, 1.5] as $salah) {
+    foreach ([-1, 3651, 1.5] as $salah) {
         Livewire::test(CreateSparePart::class)
             ->fillForm($isi + ['warranty_days' => $salah])
             ->call('create')

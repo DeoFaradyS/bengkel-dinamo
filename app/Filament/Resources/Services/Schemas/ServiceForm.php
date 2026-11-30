@@ -357,7 +357,7 @@ class ServiceForm
                                 TextInput::make('warranty_days')
                                     ->label('Garansi')
                                     ->integer()
-                                    ->minValue(1)
+                                    ->minValue(0)
                                     ->maxValue(3650)
                                     ->suffix('hari')
                                     ->placeholder('-'),

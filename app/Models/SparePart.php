@@ -40,6 +40,13 @@ class SparePart extends Model
 
     protected static function booted(): void
     {
+        // Kode kosong: diisi otomatis SP-nomor berikutnya (aturan 42). Kode manual tetap dipakai.
+        static::saving(function (SparePart $part) {
+            if (blank($part->code)) {
+                $part->code = self::nextCode();
+            }
+        });
+
         // Part baru dengan stok awal: catat sebagai stok awal.
         static::created(function (SparePart $part) {
             if ($part->stock > 0) {
@@ -60,6 +67,20 @@ class SparePart extends Model
                 $part->saveQuietly();
             }
         });
+    }
+
+    // SP- + nomor terbesar yang ada + 1, minimal 3 digit (SP-026). Termasuk yang diarsip.
+    public static function nextCode(): string
+    {
+        $max = self::withTrashed()->where('code', 'like', 'SP-%')->pluck('code')
+            ->map(fn ($c) => preg_match('/^SP-(\d+)$/', $c, $m) ? (int) $m[1] : 0)
+            ->max() ?? 0;
+
+        do {
+            $code = 'SP-' . str_pad((string) ++$max, 3, '0', STR_PAD_LEFT);
+        } while (self::withTrashed()->where('code', $code)->exists());
+
+        return $code;
     }
 
     public function category(): BelongsTo
