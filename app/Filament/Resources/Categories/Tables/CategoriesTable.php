@@ -15,8 +15,22 @@ class CategoriesTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')->label('Nama Kategori')->searchable()->sortable(),
-                TextColumn::make('description')->label('Deskripsi')->searchable()->sortable()->limit(50),
+                // Nomor urut baris, ikut halaman (halaman 2 mulai dari 11, dst).
+                TextColumn::make('no')->label('No')
+                    ->rowIndex()
+                    ->width('4rem')
+                    ->alignment(Alignment::Center),
+                TextColumn::make('name')->label('Nama Kategori')
+                    ->searchable()
+                    ->sortable()
+                    ->weight('medium')
+                    ->width('16rem'),
+                // Deskripsi mengisi sisa lebar dan turun baris, tidak terpotong di tengah kata.
+                TextColumn::make('description')->label('Deskripsi')
+                    ->searchable()
+                    ->wrap()
+                    ->limit(120)
+                    ->placeholder('-'),
             ])
             ->recordActions([
                 EditAction::make()
