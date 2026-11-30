@@ -147,6 +147,12 @@ class ServiceForm
                 Section::make('Data Servis')
                     ->columns(['default' => 1, 'md' => 2])
                     ->schema([
+                        // Kode booking tampil di halaman ubah juga (servis aktif dibuka lewat halaman ini).
+                        TextEntry::make('ro_booking_code')->label('Kode Booking')
+                            ->state(fn(?Service $record) => $record?->booking_code)
+                            ->copyable()
+                            ->columnSpanFull()
+                            ->visible(fn(?Service $record) => $record !== null),
                         // Booking online: data pelanggan tampil sebagai teks biasa (tidak bisa diubah).
                         TextEntry::make('ro_customer_name')->label('Nama Pelanggan')
                             ->state(fn(?Service $record) => $record?->customer_name)
