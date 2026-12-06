@@ -14,7 +14,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
-use App\Filament\Resources\SpareParts\RelationManagers\StockMovementsRelationManager;
+use App\Filament\Resources\SpareParts\Pages\AturStok;
 
 class SparePartResource extends Resource
 {
@@ -51,9 +51,8 @@ class SparePartResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            StockMovementsRelationManager::class,
-        ];
+        // Riwayat stok pindah ke halaman Atur Stok (aturan 44).
+        return [];
     }
 
     public static function getPages(): array
@@ -62,6 +61,7 @@ class SparePartResource extends Resource
             'index' => ListSpareParts::route('/'),
             'create' => CreateSparePart::route('/create'),
             'edit' => EditSparePart::route('/{record}/edit'),
+            'stock' => AturStok::route('/{record}/stok'),
         ];
     }
 }

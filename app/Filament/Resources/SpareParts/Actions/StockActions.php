@@ -18,6 +18,16 @@ use Filament\Support\Enums\Width;
 
 class StockActions
 {
+    // Tombol "Atur Stok" (aturan 44): membuka halaman Atur Stok, dipakai di tabel dan halaman ubah.
+    public static function open(): Action
+    {
+        return Action::make('aturStok')
+            ->label('Atur Stok')
+            ->icon(Heroicon::OutlinedAdjustmentsHorizontal)
+            ->color('gray')
+            ->url(fn(SparePart $record) => \App\Filament\Resources\SpareParts\SparePartResource::getUrl('stock', ['record' => $record]));
+    }
+
     public static function change(): Action
     {
         return Action::make('changeStock')

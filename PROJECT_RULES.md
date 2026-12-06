@@ -2,7 +2,7 @@
 
 Konteks proyek skripsi untuk AI. Baca seluruh file sebelum menjawab. Bagian "Aturan wajib untuk AI" mengikat. Jika file ini bertentangan dengan kode di konteks, kode yang benar: sebutkan pertentangannya, jangan diam-diam memilih.
 
-Daftar pekerjaan yang belum selesai, bug yang diketahui, dan keputusan terbuka ada di `PLANNING.md`. Baca juga file itu kalau tugasnya menyangkut pekerjaan lanjutan. Terakhir disinkronkan: 26 November 2026 (669 tes lulus).
+Daftar pekerjaan yang belum selesai, bug yang diketahui, dan keputusan terbuka ada di `PLANNING.md`. Baca juga file itu kalau tugasnya menyangkut pekerjaan lanjutan. Terakhir disinkronkan: 26 November 2026 (676 tes lulus).
 
 ## 1. Tujuan sistem
 
@@ -50,7 +50,7 @@ Metode: prototype, 4 iterasi. Pengujian: Black Box.
 
 **Iterasi 4: Laporan**
 - [x] US-08 Dashboard: KPI, tren, top part, top layanan, tipe, status (`app/Support/Dashboard/*`, `app/Filament/Widgets/*`)
-- [x] Rekap stok per periode: Laporan Stok / mutasi persediaan (21 Nov 2026, aturan 31). Riwayat per sparepart (`StockMovementsRelationManager`) tetap sebagai kartu stok.
+- [x] Rekap stok per periode: Laporan Stok / mutasi persediaan (21 Nov 2026, aturan 31). Riwayat per suku cadang ada di halaman Atur Stok (`AturStok`, aturan 44) sebagai kartu stok.
 
 **Akun customer (tambahan di luar PRD awal, selesai 9 sampai 10 Nov 2026)**
 - [x] Daftar dan login (`RegisterController`, `LoginController`, throttle daftar 10 per menit, masuk 5 per menit). Tes AUTH-001..020.
@@ -60,7 +60,7 @@ Metode: prototype, 4 iterasi. Pengujian: Black Box.
 - [x] Tandai Lunas di panel (`MarkServicePaid`). Tes LNS-001..010 dan LNS-014.
 - [x] Panel sparepart: `RestoreAction` dan `TrashedFilter` tidak dibangun (keputusan 17 Nov 2026).
 
-**Fitur tambahan di luar PRD awal (sudah ada):** home service dengan peta, jarak udara (Haversine) dan ongkos transport; riwayat stok (`stock_movements`) per sparepart di halaman ubah sparepart; master kategori dan jenis layanan; pengaturan bengkel (`workshop_settings`); kedaluwarsa booking otomatis; halaman `JarakOngkos`; antrian servis (aturan 11); Cek Status Booking di beranda (aturan 12); halaman publik daftar dan detail layanan; akun customer (di atas).
+**Fitur tambahan di luar PRD awal (sudah ada):** home service dengan peta, jarak udara (Haversine) dan ongkos transport; riwayat stok (`stock_movements`) per suku cadang di halaman Atur Stok (aturan 44); master kategori dan jenis layanan; pengaturan bengkel (`workshop_settings`); kedaluwarsa booking otomatis; halaman `JarakOngkos`; antrian servis (aturan 11); Cek Status Booking di beranda (aturan 12); halaman publik daftar dan detail layanan; akun customer (di atas).
 
 **Sedang dikerjakan:** (kosong)
 
@@ -202,6 +202,7 @@ Tidak dibuat (pengembangan lanjutan): tabel `statuses`, tabel `customers`, OTP, 
 41. **Garansi jasa** (30 Nov 2026). Garansi jasa tergantung kondisi pekerjaan, jadi ditentukan per servis. Master Jasa: `service_types.warranty_days` = **garansi acuan** (boleh kosong), tampil di halaman layanan sebagai "Garansi hingga X hari" + "Masa garansi tergantung kondisi dan jenis perbaikan, ditentukan saat servis." Form servis: isian Garansi per baris jasa (`service_items.warranty_days`), terisi otomatis dari acuan saat jasa dipilih (pola harga acuan), bisa diubah atau dikosongkan (kosong = tanpa garansi). Berlaku sejak lunas seperti suku cadang (trait `App\Models\Concerns\HasWarranty`, dipakai `ServicePart` dan `ServiceItem`). Pencegah lupa: modal "Selesaikan servis?" menampilkan daftar garansi jasa dan suku cadang (`App\Support\WarrantySummary`), hanya kalau ada yang bergaransi. Invoice: kolom Garansi di tabel Jasa, ketentuan muncul kalau ada jasa atau suku cadang bergaransi, poin 2 "Garansi hanya untuk jasa dan suku cadang yang tertulis bergaransi." dan poin baru "Garansi jasa berupa perbaikan ulang tanpa biaya untuk kerusakan yang sama." Riwayat pelanggan (desktop) dan detail admin ikut menampilkan. Tes: GRJ-001..005.
 42. **Kode suku cadang otomatis** (30 Nov 2026). Kolom Kode = SKU internal bengkel, bukan kode pabrik. Boleh dikosongkan: hook `saving` di `SparePart` mengisi `SparePart::nextCode()` = `SP-` + nomor terbesar berpola `SP-angka` + 1 (minimal 3 digit). Kode manual (contoh `6202ZZ`) tetap dipakai dan tetap unik. Nomor part/tipe pabrik (6202 ZZ) dan merek ditulis di Nama; tidak ada kolom Nomor Part terpisah (satu nomor pabrik bisa dimiliki beberapa merek). Tes: KOD-001..003, TSP-003 (diubah: kosong tidak ditolak, jadi SP-001).
 43. **Catatan riwayat stok pemakaian servis** (30 Nov 2026). Catatan baru: "Dipakai di servis kode {booking_code}" (sebelumnya "Servis #{id}", id tidak bermakna bagi pemilik). Kolom Catatan di Riwayat Stok suku cadang: kalau gerakan punya `service_id`, tampil "Servis kode 482915 · Nama Pelanggan" berwarna biru dan bisa diklik ke detail servis; berlaku juga untuk riwayat lama. Tes: CTS-001.
+44. **Halaman Atur Stok per suku cadang** (7 Des 2026). Data barang dan transaksi stok dipisah. `SparePartResource` halaman `stock` = `Pages\AturStok` (`ManageRelatedRecords`, relasi `stockMovements`, URL `/admin/spare-parts/{id}/stok`), **bukan menu sidebar**; dibuka dari tombol "Atur Stok" (`StockActions::open()`) di baris tabel Suku Cadang dan di kanan atas halaman ubah. Isi: kartu `Widgets\StokBarangKpi` (Stok sekarang + lokasi; Status Aman/Menipis/Habis terhadap stok minimal; Masuk 30 hari = stok awal + barang masuk; Dipakai 30 hari = dipakai servis; koreksi tidak dihitung, rekap lengkap per periode di Laporan Stok), tabel Riwayat Stok (kolom sama seperti sebelumnya, catatan servis aturan 43), dan tombol **Ubah Stok** (modal lama `StockActions::change()`, setelah simpan memancarkan `stok-berubah` supaya kartu ikut berubah). Halaman ubah suku cadang hanya berisi data barang: `StockMovementsRelationManager` dihapus. Tes: AST-001..005; USP-001..004 dan CTS-001 dipindah ke halaman Atur Stok.
 
 ## 6. UX dan tampilan
 
@@ -272,7 +273,7 @@ Tujuan: setiap perubahan langsung ketahuan kalau merusak fitur lain, tanpa menge
 - Gunakan factory yang sudah ada. Kalau factory belum ada, buat dulu, jangan mengisi kolom manual berulang. `UserFactory` punya state `owner()`.
 - Fitur baru: minimal satu tes jalur normal, satu tes jalur gagal (validasi atau aturan bisnis ditolak), dan satu tes batas (stok 0, status final, nomor HP ganda, dan sejenisnya).
 - Perbaikan bug: tulis tes yang gagal karena bug itu lebih dulu, lalu perbaiki kodenya.
-- Sebelum dianggap selesai, seluruh tes harus lulus: `php artisan test` (atau `./vendor/bin/pest`). Laporkan hasilnya, contoh "530 lulus". **Hasil terakhir yang diketahui: 669 lulus, 0 gagal (30 Nov 2026).**
+- Sebelum dianggap selesai, seluruh tes harus lulus: `php artisan test` (atau `./vendor/bin/pest`). Laporkan hasilnya, contoh "530 lulus". **Hasil terakhir yang diketahui: 676 lulus, 0 gagal (7 Des 2026).**
 - Perubahan di `Service::syncStock()`, `SparePart::addStock()`, `ServiceStatus::allowedNext()`, `Service::startBlockerMessage()`, atau hitungan total wajib punya tes regresi, karena area ini menyentuh banyak fitur.
 - Label yang tampil di tabel ikut jadi teks yang dicari tes. Kalau label atau kolom pindah halaman (contoh: keluhan pindah dari tabel Riwayat ke detail), pindahkan assertion ke halaman barunya dan catat alasannya. Label status juga muncul di dropdown filter, jadi untuk memeriksa isi tabel gunakan `assertViewHas` atau data, bukan teks label.
 

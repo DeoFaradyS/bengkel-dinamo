@@ -1,8 +1,7 @@
 <?php
 
 use App\Enums\ServiceStatus;
-use App\Filament\Resources\SpareParts\Pages\EditSparePart;
-use App\Filament\Resources\SpareParts\RelationManagers\StockMovementsRelationManager;
+use App\Filament\Resources\SpareParts\Pages\AturStok;
 use App\Models\Service;
 use App\Models\SparePart;
 use Livewire\Livewire;
@@ -19,7 +18,7 @@ it('CTS-001: stok terpotong servis, catatan memuat kode booking dan riwayat mena
 
     expect($part->stockMovements()->latest('id')->value('note'))->toBe("Dipakai di servis kode {$s->booking_code}");
 
-    Livewire::test(StockMovementsRelationManager::class, ['ownerRecord' => $part, 'pageClass' => EditSparePart::class])
+    Livewire::test(AturStok::class, ['record' => $part->getRouteKey()])
         ->assertSee("Servis kode {$s->booking_code} · Pak Agus")
         ->assertDontSee("Servis #{$s->id}");
 });

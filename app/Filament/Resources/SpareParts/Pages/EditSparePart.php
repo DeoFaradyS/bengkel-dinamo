@@ -15,7 +15,7 @@ class EditSparePart extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            StockActions::change(),
+            StockActions::open()->record($this->getRecord()),
             RestoreAction::make(),
         ];
     }

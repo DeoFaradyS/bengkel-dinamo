@@ -368,8 +368,9 @@ it('ESP-STK: stok tidak bisa diubah lewat form Edit', function () {
 it('USP-001: tambah stok dari supplier', function () {
     $part = makePart(['stock' => 10]);
 
-    Livewire::test(ListSpareParts::class)
-        ->callAction(TestAction::make('changeStock')->table($part), data: [
+    // Ubah Stok pindah ke halaman Atur Stok (aturan 44).
+    Livewire::test(\App\Filament\Resources\SpareParts\Pages\AturStok::class, ['record' => $part->getRouteKey()])
+        ->callAction('changeStock', data: [
             'direction' => 'in',
             'reason' => 'supplier',
             'quantity' => 5,
@@ -387,8 +388,9 @@ it('USP-001: tambah stok dari supplier', function () {
 it('USP-002: kurangi stok karena rusak', function () {
     $part = makePart(['stock' => 10]);
 
-    Livewire::test(ListSpareParts::class)
-        ->callAction(TestAction::make('changeStock')->table($part), data: [
+    // Ubah Stok pindah ke halaman Atur Stok (aturan 44).
+    Livewire::test(\App\Filament\Resources\SpareParts\Pages\AturStok::class, ['record' => $part->getRouteKey()])
+        ->callAction('changeStock', data: [
             'direction' => 'out',
             'reason' => 'damaged',
             'quantity' => 2,
@@ -405,8 +407,9 @@ it('USP-002: kurangi stok karena rusak', function () {
 it('USP-003: kurangi stok melebihi sisa ditolak', function () {
     $part = makePart(['stock' => 3]);
 
-    Livewire::test(ListSpareParts::class)
-        ->callAction(TestAction::make('changeStock')->table($part), data: [
+    // Ubah Stok pindah ke halaman Atur Stok (aturan 44).
+    Livewire::test(\App\Filament\Resources\SpareParts\Pages\AturStok::class, ['record' => $part->getRouteKey()])
+        ->callAction('changeStock', data: [
             'direction' => 'out',
             'reason' => 'lost',
             'quantity' => 999,
@@ -419,8 +422,9 @@ it('USP-003: kurangi stok melebihi sisa ditolak', function () {
 it('USP-004: alasan Lainnya wajib keterangan', function () {
     $part = makePart(['stock' => 10]);
 
-    Livewire::test(ListSpareParts::class)
-        ->callAction(TestAction::make('changeStock')->table($part), data: [
+    // Ubah Stok pindah ke halaman Atur Stok (aturan 44).
+    Livewire::test(\App\Filament\Resources\SpareParts\Pages\AturStok::class, ['record' => $part->getRouteKey()])
+        ->callAction('changeStock', data: [
             'direction' => 'out',
             'reason' => 'other_out',
             'quantity' => 1,

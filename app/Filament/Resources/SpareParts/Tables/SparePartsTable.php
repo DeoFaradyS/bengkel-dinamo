@@ -54,7 +54,7 @@ class SparePartsTable
             ])
 
             ->recordActions([
-                StockActions::change(),
+                StockActions::open(),
                 EditAction::make(),
                 DeleteAction::make(),
             ]);
